@@ -16,6 +16,10 @@ public class GameController : MonoBehaviour
     private float score = 0;
     public Text scoreText;
 
+    //audio score variables
+    public AudioClip scoreSound;
+    AudioSource audioSource;
+
     void Awake()
     {
         if (instance == null)
@@ -30,7 +34,7 @@ public class GameController : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -48,6 +52,7 @@ public class GameController : MonoBehaviour
             return;
         score++;
         scoreText.text = "Score: " + score.ToString();
+        audioSource.PlayOneShot(scoreSound);
     }
 
     public void BirdDied()
